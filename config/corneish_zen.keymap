@@ -97,6 +97,17 @@ ZMK_BEHAVIOR(bspc_del, mod_morph,
     mods = <(MOD_LSFT|MOD_RSFT)>;
     )
 
+// macOS input source switch (staggered Ctrl+Space to avoid simultaneous HID report issues)
+ZMK_BEHAVIOR(im_switch, macro,
+    wait-ms = <40>;
+    tap-ms = <40>;
+    bindings
+        = <&macro_press &kp LCTRL>
+        , <&macro_tap &kp SPACE>
+        , <&macro_release &kp LCTRL>
+        ;
+    )
+
 
 // combos
 ZMK_COMBO(combo_esc, &kp ESC, RB1 RB2, DEFAULT)
@@ -140,7 +151,7 @@ ZMK_COMBO(combo_lock, &kp LG(L), RB1 RB2, SYMBOL)
 //├──────────┼─────────┼─────────┼─────────┼───────┼─────────────┤   ├─────────────┼─────────┼─────────┼─────────┼──────────┼───────┤
    &swapper   &kp LBKT  &kp RBKT &kp LBRC  &kp RBRC &kp LG(SPACE)     &kp LC(CARET) &kp MINUS &kp EQUAL &kp UNDER &kp COLON  &kp DQT
 //├──────────┼─────────┼─────────┼─────────┼───────┼─────────────┤   ├─────────────┼─────────┼─────────┼─────────┼──────────┼───────┤
-   ____       &kp PIPE  &kp GRAVE &kp BSLH &kp TILDE &kp LC(SPACE)     XXXX         &kp PLUS  &kp LT    &kp GT    &kp QMARK ____
+   ____       &kp PIPE  &kp GRAVE &kp BSLH &kp TILDE &im_switch        XXXX         &kp PLUS  &kp LT    &kp GT    &kp QMARK ____
 //╰──────────┼─────────┼─────────┼─────────┼───────┼─────────────┤   ├─────────────┼─────────┼─────────┼─────────┼──────────┼───────╯
                                   &to NUMPAD  ____   &to NAV              &mo FUNC       &kp N0    ____
 //                               ╰─────────┴───────┴─────────────╯   ╰─────────────┴─────────┴─────────╯
